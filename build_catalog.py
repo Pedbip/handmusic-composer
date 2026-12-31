@@ -42,7 +42,7 @@ def build():
         html.replace("__LIBRARY__", json.dumps(data, ensure_ascii=False)),
         encoding="utf-8",
     )
-    print(target, len(clips), "timbres", target.stat().st_size, "bytes")
+    print(target, len(clips), "voices", target.stat().st_size, "bytes")
 
 
 if __name__ == "__main__":

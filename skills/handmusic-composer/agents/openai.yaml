@@ -1,4 +1,4 @@
 interface:
   display_name: "HandMusic Composer"
-  short_description: "Percussão corporal com palmas, estalos, peito, coxas e pés"
-  default_prompt: "Use $handmusic-composer para criar uma batida só com gravações de palmas, estalos, peito, coxas e pés, sem instrumentos."
+  short_description: "Recorded body percussion and nine-instrument arrangements"
+  default_prompt: "Use $handmusic-composer to create an original groove using only recorded claps, finger snaps, chest hits, thigh pats and bare feet. Export audio, MIDI and the editable score."

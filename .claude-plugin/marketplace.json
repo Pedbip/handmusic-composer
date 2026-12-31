@@ -7,10 +7,10 @@
     {
       "name": "handmusic-composer",
       "source": "./",
-      "description": "Compose original body percussion with real hand claps, snaps, chest hits, thigh pats and bare feet."
+      "description": "Compose with real body percussion, arrange nine Composer libraries and layer the Stylophone synth."
     }
   ],
   "metadata": {
-    "description": "Install the HandMusic Composer skill for local synthesis and MIDI export."
+    "description": "Install the HandMusic Composer skill for body percussion, ensemble mixing and MIDI export."
   }
 }

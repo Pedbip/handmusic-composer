@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HandMusic • Estúdio de percussão</title>
+<title>HandMusic • Percussion studio</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f4ec;color:#222921;font:15px system-ui,sans-serif}
 main{width:min(1140px,95%);margin:auto;padding:25px 0}button,select,input{font:inherit;color:inherit;accent-color:#cb502c}
@@ -48,29 +48,29 @@ small,.tag{font-size:10px}.row{grid-template-columns:repeat(4,1fr);gap:5px;margi
 <main>
 <header><div class="flex">
 <svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" rx="16" fill="#c74720"/><path d="M16 31v-6m8 14V16m8 28V12m8 28V22m7 9v-3" stroke="#fff5df" stroke-width="5" stroke-linecap="round"/></svg>
-<div><h1>Hand<em>Music</em></h1><small>Estúdio de percussão</small></div></div>
-<div class="actions flex"><button id="reset">Restaurar</button><button id="json">Salvar JSON</button><button class="ink" id="wav">Baixar WAV ↓</button></div>
+<div><h1>Hand<em>Music</em></h1><small>Percussion studio</small></div></div>
+<div class="actions flex"><button id="reset">Reset</button><button id="json">Save JSON</button><button class="ink" id="wav">Download WAV ↓</button></div>
 </header>
 <div class="controls">
-<label><small>Biblioteca</small><select id="mode"><option value="body">Só corpo · gravações</option><option value="loop">Síntese e utensílios</option></select></label>
-<button id="play" class="primary">▶ Tocar</button>
+<label><small>Library</small><select id="mode"><option value="body">Body only · recordings</option><option value="loop">Synthesis and utensils</option></select></label>
+<button id="play" class="primary">▶ Play</button>
 <label><small>BPM</small><input type="number" id="bpm" min="40" max="220" value="104"></label>
 <label><small>Swing <output id="sw"></output></small><input type="range" id="swing" value="24"></label>
 <label><small>Volume <output id="vol"></output></small><input type="range" id="volume" value="75"></label>
 <div id="pos">01 · 01</div></div>
 <section class="studio">
-<div class="bar"><b>Sequência</b><div class="flex"><span class="tag">Compasso</span><button id="a">1</button><button id="b">2</button></div></div>
+<div class="bar"><b>Pattern</b><div class="flex"><span class="tag">Bar</span><button id="a">1</button><button id="b">2</button></div></div>
 <div id="grid"></div>
-<div class="legend">Toque para alternar <i class="dot"></i> Normal <i class="dot hot"></i> Acento <i class="dot" style="background:#4a584e"></i> Pausa <span>Teclas 1–7 para ouvir · Espaço para tocar</span></div>
+<div class="legend">Tap to cycle <i class="dot"></i> Normal <i class="dot hot"></i> Accent <i class="dot" style="background:#4a584e"></i> Rest <span>Keys 1–7 to preview · Space to play</span></div>
 </section>
 <section class="editor flex">
-<div><small>Editando</small><h2 id="current"></h2></div>
-<label><small>Gesto ou objeto</small><select id="tool"></select></label>
-<label><small>Superfície</small><select id="surface"></select></label>
-<label><small>Afinação <output id="pitchLabel"></output></small><input id="pitch" type="range" min="-12" max="12"></label>
-<div class="flex"><button id="hear" class="ink">Ouvir</button><button id="clear">Limpar pista</button></div>
+<div><small>Editing</small><h2 id="current"></h2></div>
+<label><small>Gesture or object</small><select id="tool"></select></label>
+<label><small>Surface</small><select id="surface"></select></label>
+<label><small>Pitch <output id="pitchLabel"></output></small><input id="pitch" type="range" min="-12" max="12"></label>
+<div class="flex"><button id="hear" class="ink">Preview</button><button id="clear">Clear track</button></div>
 </section>
-<footer><p>Selecione o nome da pista para mudar o som nos dois compassos. O botão numerado toca uma amostra.</p><b class="tag" id="total"></b></footer>
+<footer><p>Select a track name to change its sound in both bars. Tap a number to preview it.</p><b class="tag" id="total"></b></footer>
 </main>
 <script>
 "use strict";
@@ -88,16 +88,16 @@ function choices(){
  $("pitch").disabled=body;
  $("surface").parentElement.hidden=body;
  $("surface").parentElement.style.display=body?"none":"grid";
- $("total").textContent=body?Object.keys(lib.clips).filter(k=>k.startsWith("@")).length+" gravações":"342 sons sintéticos";
+ $("total").textContent=body?Object.keys(lib.clips).filter(k=>k.startsWith("@")).length+" recordings":"342 synthesized sounds";
  if(body){
-   populate("tool","Alternar tomadas",Object.fromEntries(Object.keys(lib.families).map(k=>[k,lib.real[k]])));
-   populate("tool","Tomada fixa",Object.fromEntries(Object.entries(lib.real).filter(([k])=>!(k in lib.families))));
+   populate("tool","Cycle takes",Object.fromEntries(Object.keys(lib.families).map(k=>[k,lib.real[k]])));
+   populate("tool","Fixed take",Object.fromEntries(Object.entries(lib.real).filter(([k])=>!(k in lib.families))));
    return;
  }
-populate("tool","Mãos e corpo",lib.hands);
-populate("tool","Com superfície",lib.tools,"+");
+populate("tool","Hands and body",lib.hands);
+populate("tool","With a surface",lib.tools,"+");
 }
-populate("surface","Mesas e objetos",lib.surfaces);
+populate("surface","Tables and objects",lib.surfaces);
 function init(){
  stop();
  choices();const preset=body?lib.body:lib.loop;
@@ -110,7 +110,7 @@ function init(){
 }
 function titleOf(r){
  const [tool,surface]=r.key.split(":");
- if(body)return [lib.real[tool],lib.families[tool]?"Alternado":"Tomada fixa"];
+ if(body)return [lib.real[tool],lib.families[tool]?"Cycling":"Fixed take"];
  return [lib.hands[tool]||lib.tools[tool],lib.surfaces[surface]||""];
 }
 function labels(){
@@ -131,7 +131,7 @@ function draw(){
  rows.forEach((r,i)=>{
   const line=document.createElement("div");line.className="row"+(i===selected?" selected":"");
   const [t,s]=titleOf(r);
-  line.innerHTML='<div class="voice"><button title="Ouvir pista '+(i+1)+'">'+(i+1)+'</button><button>'+t+'<span>'+s+'</span></button></div>';
+  line.innerHTML='<div class="voice"><button title="Preview track '+(i+1)+'">'+(i+1)+'</button><button>'+t+'<span>'+s+'</span></button></div>';
   const [hit,choose]=line.querySelectorAll("button");
   hit.onclick=()=>hear(i);
   choose.onclick=()=>{selected=i;draw();hear(i)};
@@ -139,7 +139,7 @@ function draw(){
    const group=document.createElement("div");group.className="group";line.append(group);
    for(let j=0;j<4;j++){
     const n=16*bar+4*g+j,cell=document.createElement("button");
-    const update=()=>{cell.dataset.v=r.cells[n];cell.dataset.step=n;cell.ariaLabel=t+" "+s+", passo "+(n+1)+", "+["pausa","normal","acento"][r.cells[n]]};
+    const update=()=>{cell.dataset.v=r.cells[n];cell.dataset.step=n;cell.ariaLabel=t+" "+s+", step "+(n+1)+", "+["rest","normal","accent"][r.cells[n]]};
     cell.onclick=()=>{r.cells[n]=(r.cells[n]+1)%3;update();if(!playing&&r.cells[n])hear(i,r.cells[n])};
     update();group.append(cell);
    }
@@ -197,11 +197,11 @@ function tick(){
 function stop(){
  playing=false;turns.clear();epoch++;clearInterval(timer);
  for(const src of live)src.stop();
- mark(-1);$("pos").textContent="01 · 01";$("play").textContent="▶ Tocar";
+ mark(-1);$("pos").textContent="01 · 01";$("play").textContent="▶ Play";
 }
 function toggle(){
  if(playing)return stop();
- unlock();turns.clear();playing=true;step=0;next=ctx.currentTime+.045;tick();timer=setInterval(tick,24);$("play").textContent="■ Parar";
+ unlock();turns.clear();playing=true;step=0;next=ctx.currentTime+.045;tick();timer=setInterval(tick,24);$("play").textContent="■ Stop";
 }
 function score(){
  return {title:"HandMusic",body_only:body,bpm:bpm(),swing:+$("swing").value/100,room:body?0:.15,humanize_ms:body?8:4,
@@ -236,7 +236,7 @@ function swap(){
  draw();hear(selected);
 }
 $("mode").onchange=()=>{
- if(!confirm("Trocar de biblioteca e carregar a sequência inicial? As alterações atuais serão descartadas.")){
+ if(!confirm("Switch libraries and load the starting pattern? Current edits will be discarded.")){
    $("mode").value=body?"body":"loop";return;
  }
  body=$("mode").value==="body";init();
@@ -249,7 +249,7 @@ $("bpm").onchange=()=>{$("bpm").value=bpm()};
 $("play").onclick=toggle;
 $("a").onclick=()=>{bar=0;draw()};$("b").onclick=()=>{bar=1;draw()};
 $("clear").onclick=()=>{rows[selected].cells.fill(0);draw()};
-$("reset").onclick=()=>{if(confirm("Restaurar a sequência inicial e descartar as edições?"))init()};
+$("reset").onclick=()=>{if(confirm("Restore the original pattern and discard edits?"))init()};
 $("wav").onclick=wav;
 $("json").onclick=()=>download(JSON.stringify(score(),null,2),"application/json","json");
 document.onkeydown=e=>{

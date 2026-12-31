@@ -5,6 +5,7 @@ import json
 import sys
 from pathlib import Path
 
+import ensemble
 import mido
 import numpy as np
 import soundfile as sf
@@ -14,6 +15,27 @@ from voices import VOICES, synth
 
 
 def verify(out):
+    demo = ensemble.read(ASSETS / "nine.json")
+    bpm, beats, parts = ensemble.plan(demo, ASSETS)
+    assert (bpm, beats, len(parts)) == (100, 4, 10)
+    assert {p["engine"] for p in parts} == set(ensemble.ENGINES)
+    assert parts[1]["score"]["tracks"][0]["bars"][0][0][1] == {"chord": "Dm7"}
+    assert len(ensemble.plan(demo, ASSETS, "handmusic")[2]) == 1
+    with (ASSETS.parent / "references/chords.csv").open() as f:
+        assert len({r["symbol"] for r in csv.DictReader(f)}) == 756
+    for invalid in [
+        {"engine": "handmusic", "score": {"bpm": 110}},
+        {"engine": "handpan", "score": {"bars": [{"endBpm": 140}]}},
+        {"engine": "chiptune", "score": {"speed": 2}},
+        {"engine": "stylophone", "synth": {"voice": "unknown"}},
+        {"engine": "unknown", "score": {}},
+    ]:
+        try:
+            ensemble.plan({"bpm": 100, "parts": [invalid]}, ASSETS)
+        except ValueError:
+            continue
+        raise AssertionError(invalid)
+
     out.mkdir(parents=True, exist_ok=True)
     assert set(FAMILIES) == {
         "@palma",
@@ -97,7 +119,11 @@ def verify(out):
     assert 560 < resonance(1) < 590
     assert centroid("snap_high") > centroid("snap_low")
     for asset in ASSETS.glob("*.json"):
-        schedule(json.loads(asset.read_text(encoding="utf-8")), 44100)
+        score = ensemble.read(asset)
+        if "parts" in score:
+            ensemble.plan(score, asset.parent)
+        else:
+            schedule(score, 44100)
     folder = out / "samples"
     folder.mkdir(exist_ok=True)
     sf.write(folder / "mesa.wav", synth("fist:wood", rate=32000), 32000)

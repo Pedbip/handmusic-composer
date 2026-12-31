@@ -1,4 +1,4 @@
-"""Compose music with hands, utensils and resonant objects."""
+"""Compose recorded body percussion, synthesized gestures and multi-instrument arrangements."""
 
 import argparse
 import csv
@@ -31,15 +31,15 @@ def number(value, key, lo, hi, integer=False):
         or not lo <= value <= hi
         or (integer and type(value) != int)
     ):
-        raise ValueError(f"{key} deve estar entre {lo} e {hi}: {value!r}")
+        raise ValueError(f"{key} must be between {lo} and {hi}: {value!r}")
     return value
 
 
 def check(obj, allowed, where):
     if not isinstance(obj, dict):
-        raise TypeError(f"{where}: esperado um objeto JSON")
+        raise TypeError(f"{where}: expected a JSON object")
     if extra := obj.keys() - set(allowed):
-        raise ValueError(f"{where}: campo desconhecido {sorted(extra)}")
+        raise ValueError(f"{where}: unknown field {sorted(extra)}")
 
 
 @dataclass
@@ -68,14 +68,14 @@ def schedule(score, rate, samples=(), body_only=False):
             "tracks",
             "body_only",
         ),
-        "partitura",
+        "score",
     )
     if type(score.get("body_only", False)) is not bool:
-        raise ValueError("body_only deve ser true ou false")
+        raise ValueError("body_only must be true or false")
     body_only = body_only or score.get("body_only", False)
     if body_only and samples:
         raise ValueError(
-            "O modo corporal usa somente o banco interno. Remova --samples."
+            "Body-only mode requires the factory library. Remove --samples."
         )
     bpm = number(score.get("bpm", 102), "bpm", 30, 300)
     beats = number(score.get("beats", 4), "beats", 1, 16, True)
@@ -85,43 +85,41 @@ def schedule(score, rate, samples=(), body_only=False):
     seed = number(score.get("seed", 23), "seed", 0, 2**32 - 1, True)
     tracks = score.get("tracks")
     if not isinstance(tracks, list) or not tracks:
-        raise ValueError("Indique pelo menos uma pista em tracks")
+        raise ValueError("Provide at least one track in tracks")
     events, bars_total = [], 0
     for i, track in enumerate(tracks, 1):
-        check(track, ["name", "bars", "repeat", "gain", *LIMITS], f"pista {i}")
-        name = track.get("name", f"Pista {i}")
+        check(track, ["name", "bars", "repeat", "gain", *LIMITS], f"track {i}")
+        name = track.get("name", f"Track {i}")
         if not isinstance(name, str) or not name.strip():
-            raise ValueError(f"Nome inválido na pista {i}")
+            raise ValueError(f"Invalid name on track {i}")
         rng = np.random.default_rng([seed, i])
         bars = track.get("bars")
         if not isinstance(bars, list) or not bars:
-            raise ValueError(f"{name}: faltam compassos em bars")
+            raise ValueError(f"{name}: provide a nonempty bars array")
         repeat = number(track.get("repeat", 1), "repeat", 1, 256, True)
         gain = number(track.get("gain", 1), "gain", 0, 2)
         bars_total = max(bars_total, repeat * len(bars))
         if bars_total * beats * 60 / bpm > 900:
-            raise ValueError("Divida a composição em trechos de até 15 minutos")
+            raise ValueError("Split the score into sections of up to 15 minutes")
         counts = {}
         for b in range(len(bars) * repeat):
             bar = bars[b % len(bars)]
-            where = f"{name}, compasso {b + 1}"
+            where = f"{name}, bar {b + 1}"
             if not isinstance(bar, list):
-                raise TypeError(f"{where}: esperado um conjunto de toques")
+                raise TypeError(f"{where}: expected a list of hits")
             for note in bar:
                 if not isinstance(note, list) or not 2 <= len(note) <= 4:
-                    raise ValueError(f"{where}: use [tempo, timbre, força, opções]")
+                    raise ValueError(f"{where}: use [beat, voice, velocity, options]")
                 beat, voice = note[:2]
                 number(beat, where, 0, beats)
                 if beat == beats:
                     raise ValueError(
-                        f"{where}: coloque o toque no início do próximo compasso"
+                        f"{where}: place this hit at the beginning of the next bar"
                     )
                 if not isinstance(voice, str) or (
                     voice not in VOICES and voice not in REAL and voice not in samples
                 ):
-                    raise ValueError(
-                        f"{where}: timbre desconhecido {voice!r}. Consulte --voices"
-                    )
+                    raise ValueError(f"{where}: unknown voice {voice!r}. See --voices")
                 velocity = number(note[2] if len(note) > 2 else 0.8, "velocity", 0, 1)
                 settings = note[3] if len(note) > 3 else {}
                 check(settings, LIMITS, where)
@@ -131,7 +129,7 @@ def schedule(score, rate, samples=(), body_only=False):
                 }
                 if body_only and (voice not in REAL or opts["pitch"] != 0):
                     raise ValueError(
-                        f"{where}: modo corporal exige gravações internas sem transposição ({voice})"
+                        f"{where}: body-only mode requires untransposed factory recordings ({voice})"
                     )
                 if not velocity or not gain:
                     continue
@@ -152,7 +150,7 @@ def schedule(score, rate, samples=(), body_only=False):
                     )
                 )
     if not events:
-        raise ValueError("Nenhum toque audível")
+        raise ValueError("No audible hits")
     return sorted(events, key=lambda e: e.frame), round(
         bars_total * beats * rate * 60 / bpm
     )
@@ -162,12 +160,12 @@ def load_samples(folder):
     if folder is None:
         return {}
     if not folder.is_dir():
-        raise ValueError("--samples precisa de uma pasta de WAVs")
+        raise ValueError("--samples requires a directory of WAV files")
     samples = {}
     for p in folder.glob("*.wav"):
         with sf.SoundFile(p) as f:
             if not 0 < len(f) <= f.samplerate * 5:
-                raise ValueError(f"Use um WAV de até 5 s: {p}")
+                raise ValueError(f"Use a WAV of up to 5 seconds: {p}")
             samples["@" + p.stem] = (f.read(always_2d=True).mean(axis=1), f.samplerate)
     return samples
 
@@ -226,7 +224,7 @@ def mix(events, frames, rate, room, samples, split=False):
         master += wet
     peak = np.max(abs(master))
     if not np.isfinite(peak) or peak < 1e-8:
-        raise ValueError("Mixagem sem sinal válido")
+        raise ValueError("Invalid or silent mix")
     scale = 0.84 / max(peak, *(np.max(abs(v)) for v in buses.values()))
     return master * scale, {key: v * scale for key, v in buses.items()} if split else {}
 
@@ -263,7 +261,7 @@ def write_sequence(base, score, events, frames, rate):
             if channel >= 9:
                 channel += 1
             if channel > 15:
-                raise ValueError("MIDI aceita até 1320 timbres distintos")
+                raise ValueError("MIDI supports up to 1320 distinct voices")
             note = 21 + k % 88
             w.writerow(
                 [
@@ -319,18 +317,61 @@ def render(score, base, rate=44100, mp3=False, stems=False, samples=None):
         json.dumps(score, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     print(
-        f"{base} | {len(events)} toques | {len(master) / rate:.3f} s | {rate} Hz | pico {20 * np.log10(np.max(abs(master))):.2f} dBFS"
+        f"{base} | {len(events)} hits | {len(master) / rate:.3f} s | {rate} Hz | peak {20 * np.log10(np.max(abs(master))):.2f} dBFS"
     )
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument("--ensemble", type=Path, help="Render an ensemble JSON file")
+    action.add_argument(
+        "--band-demo", action="store_true", help="Play the nine-library example"
+    )
+    action.add_argument(
+        "--libraries",
+        "--companions",
+        action="store_true",
+        help="Locate installed companion scripts",
+    )
+    parser.add_argument(
+        "--library",
+        "--composer-dir",
+        action="append",
+        default=[],
+        metavar="ENGINE=PATH",
+        help="Trusted repository or skill directory",
+    )
+    action.add_argument(
+        "--chords",
+        nargs="?",
+        const="",
+        metavar="SYMBOL",
+        help="List Stylophone synth chords or look up one canonical symbol",
+    )
+    parser.add_argument(
+        "--double",
+        type=int,
+        metavar="PART",
+        help="Double a one-based ensemble part on the Stylophone synth",
+    )
+    parser.add_argument(
+        "--synth-voice", choices=("cross", "blip", "sub", "pad", "arp", "pluck", "saw")
+    )
+    parser.add_argument(
+        "--trigger",
+        type=int,
+        metavar="MIDI",
+        help="Use one MIDI note for the doubled rhythm",
+    )
+    parser.add_argument(
+        "--players", "--only", help="Select ensemble engines, separated by commas"
+    )
     action.add_argument("--demo", action="store_true")
     action.add_argument("--score", type=Path)
-    action.add_argument("--voices", "--sounds", nargs="?", const="", metavar="FILTRO")
-    action.add_argument("--audition", metavar="TIMBRE")
-    action.add_argument("--make-bank", metavar="body|hands|all|MATERIAL|TIMBRE")
+    action.add_argument("--voices", "--sounds", nargs="?", const="", metavar="FILTER")
+    action.add_argument("--audition", metavar="VOICE")
+    action.add_argument("--make-bank", metavar="body|hands|all|MATERIAL|VOICE")
     parser.add_argument(
         "--body-only",
         action="store_true",
@@ -343,6 +384,61 @@ def main():
     parser.add_argument("--stems", action="store_true")
     args = parser.parse_args()
     try:
+        if args.score:
+            score = json.loads(args.score.read_text(encoding="utf-8-sig"))
+            if isinstance(score, dict) and "parts" in score:
+                args.ensemble = args.score
+            elif isinstance(score, dict) and args.double is not None:
+                args.ensemble = args.score
+                score = {
+                    "title": score.get("title", "HandMusic with synth"),
+                    "bpm": score.get("bpm", 102),
+                    "beats": score.get("beats", 4),
+                    "parts": [{"engine": "handmusic", "score": score}],
+                }
+        if (args.trigger is not None or args.synth_voice) and args.double is None:
+            raise ValueError("Use --synth-voice and --trigger with --double")
+        if args.trigger is not None:
+            number(args.trigger, "MIDI", 0, 127, True)
+        if args.double is not None and not (args.ensemble or args.band_demo):
+            raise ValueError("--double requires an ensemble")
+        if args.chords is not None:
+            with (ASSETS.parent / "references/chords.csv").open(encoding="utf-8") as f:
+                matches = [
+                    r
+                    for r in csv.DictReader(f)
+                    if not args.chords or r["symbol"] == args.chords
+                ]
+            if not matches:
+                raise ValueError(
+                    "Unknown canonical symbol. Use --chords for the full list"
+                )
+            for row in matches:
+                print(row["symbol"], row["intervals"], row["notes"], sep=" | ")
+            return
+        if args.libraries or args.ensemble or args.band_demo:
+            import ensemble
+
+            paths = ensemble.libraries(args.library)
+            if args.libraries:
+                for name in ensemble.ENGINES:
+                    print(f"{name:16} {paths.get(name, 'missing')}")
+                return
+            if args.body_only or args.samples:
+                raise ValueError(
+                    "Use --body-only and --samples with solo scores. To protect a percussion part set body_only in its score."
+                )
+            path = ASSETS / "nine.json" if args.band_demo else args.ensemble
+            ensemble.render(
+                score if args.score else ensemble.read(path),
+                path.parent,
+                args.out,
+                args,
+                paths,
+            )
+            return
+        if args.players or args.library:
+            raise ValueError("Use --players and --library with an ensemble")
         if args.voices is not None:
             for key, label in (REAL if args.body_only else {**REAL, **VOICES}).items():
                 if args.voices.casefold() in (key + " " + label).casefold():
@@ -357,7 +453,7 @@ def main():
             elif key in TAKES:
                 bank = [key]
             elif args.body_only:
-                raise ValueError("Use --make-bank body ou uma família de gravações")
+                raise ValueError("Use --make-bank body or a recorded family")
             elif key == "all":
                 bank = {**TAKES, **VOICES}
             elif key == "hands":
@@ -368,7 +464,7 @@ def main():
                 bank = [key]
             else:
                 raise ValueError(
-                    "Banco desconhecido. Use body, hands, all, um material ou um timbre"
+                    "Unknown bank. Use body, hands, all, a material or a voice"
                 )
             args.out.mkdir(parents=True, exist_ok=True)
             files = {}
@@ -402,12 +498,12 @@ def main():
                     }
                 ],
             }
-        else:
-            path = ASSETS / "corpo.json" if args.demo else args.score
+        elif args.demo:
+            path = ASSETS / "corpo.json"
             score = json.loads(path.read_text(encoding="utf-8-sig"))
         if args.body_only:
             if not isinstance(score, dict):
-                raise ValueError("Partitura inválida")
+                raise ValueError("Invalid score")
             score["body_only"] = True
         render(
             score, args.out, args.rate, args.mp3, args.stems, load_samples(args.samples)

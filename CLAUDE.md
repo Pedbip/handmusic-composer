@@ -1,5 +1,5 @@
 # HandMusic Composer
 
-Para compor, leia skills/handmusic-composer/SKILL.md. Mantenha o motor em skills/handmusic-composer/scripts. Use python setup.py --test após mudar o motor. Para atualizar HandMusic.html, execute build_catalog.py com o Python de .venv-handmusic depois de alterar os timbres, player.html.in ou os exemplos passo.json e cozinha.json. Guarde gravações pessoais fora do pacote.
+Read skills/handmusic-composer/SKILL.md before composing. Maintain the engines under skills/handmusic-composer/scripts. Run `python setup.py --test` after engine changes. With all nine skills installed, run scripts/verify_ensemble.py with the project interpreter after changing ensemble support.
 
-Para a biblioteca corporal, confira os créditos em references/recordings.md e o índice em assets/body, dentro da skill. Mantenha as amostras públicas separadas de gravações pessoais. Verifique a opção --body-only antes de entregar material de percussão corporal.
+Rebuild HandMusic.html with `.venv-handmusic` Python and build_catalog.py after changing voices, player.html.in, passo.json or cozinha.json. Keep private recordings outside the package. Check references/recordings.md and assets/body/index.json inside the skill for attribution. Verify body percussion deliveries with `--body-only`.

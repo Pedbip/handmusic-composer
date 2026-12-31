@@ -1,14 +1,14 @@
 {
   "name": "handmusic-composer",
-  "version": "2.0.0",
-  "description": "Compose original body percussion with real hand claps, snaps, chest hits, thigh pats and bare feet.",
+  "version": "3.0.0",
+  "description": "Compose with real body percussion, arrange nine Composer libraries and layer the Stylophone synth.",
   "author": {
     "name": "Pedbip"
   },
   "skills": "./skills/",
   "interface": {
     "displayName": "HandMusic Composer",
-    "shortDescription": "Compose original body percussion with real hand claps, snaps, chest hits, thigh pats and bare feet.",
+    "shortDescription": "Compose with real body percussion, arrange nine Composer libraries and layer the Stylophone synth.",
     "category": "Music",
     "defaultPrompt": [
       "Use only recorded body sounds to write an original groove for hand claps, chest, thighs and bare feet. Export WAV, MIDI and JSON."

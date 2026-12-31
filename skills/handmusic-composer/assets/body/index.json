@@ -1,14 +1,14 @@
 {
   "families": {
-    "palma": "Palma",
-    "resposta": "Palma de resposta",
-    "forte": "Palma forte",
-    "estalo": "Estalo de dedos",
-    "peito": "Batida no peito",
-    "dedos": "Dedos no peito",
-    "coxa": "Tapa na coxa",
-    "passo": "Passo descalço",
-    "salto": "Salto descalço"
+    "palma": "Clap",
+    "resposta": "Answering clap",
+    "forte": "Strong clap",
+    "estalo": "Finger snap",
+    "peito": "Chest hit",
+    "dedos": "Finger taps on chest",
+    "coxa": "Thigh pat",
+    "passo": "Barefoot step",
+    "salto": "Barefoot landing"
   },
   "takes": {
     "estalo-01": {
