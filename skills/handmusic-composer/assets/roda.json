@@ -1,0 +1,355 @@
+{
+  "title": "Roda de mesa",
+  "bpm": 104,
+  "swing": 0.24,
+  "humanize_ms": 5,
+  "seed": 45,
+  "room": 0.23,
+  "tracks": [
+    {
+      "name": "Madeira",
+      "pan": 0,
+      "gain": 0.97,
+      "bars": [
+        [
+          [0, "chest", 0.95],
+          [2.5, "chest", 0.85]
+        ],
+        [
+          [0, "chest"],
+          [1.5, "thigh"],
+          [2.5, "chest"]
+        ],
+        [
+          [0.0, "fist:wood", 0.97],
+          [1.5, "fist:wood", 0.63],
+          [2.5, "fist:wood", 0.97]
+        ],
+        [
+          [0.0, "fist:wood", 0.97],
+          [1.5, "fist:wood", 0.63],
+          [2.75, "fist:wood", 0.63],
+          [3.5, "fist:wood", 0.63]
+        ],
+        [
+          [0.0, "fist:wood", 0.97],
+          [1.5, "fist:wood", 0.63],
+          [2.5, "fist:wood", 0.97]
+        ],
+        [
+          [0.0, "fist:wood", 0.97],
+          [1.5, "fist:wood", 0.63],
+          [2.75, "fist:wood", 0.63],
+          [3.5, "fist:wood", 0.63]
+        ],
+        [
+          [0.0, "fist:wood", 0.97],
+          [1.5, "fist:wood", 0.63],
+          [2.5, "fist:wood", 0.97]
+        ],
+        [
+          [0, "fist:wood"],
+          [3, "roll:wood", 0.8, {"duration": 0.45}]
+        ],
+        [
+          [0.0, "fist:wood", 0.97],
+          [1.5, "fist:wood", 0.63],
+          [2.5, "fist:wood", 0.97]
+        ],
+        [
+          [0.0, "fist:wood", 0.97],
+          [1.5, "fist:wood", 0.63],
+          [2.75, "fist:wood", 0.63],
+          [3.5, "fist:wood", 0.63]
+        ],
+        [
+          [0.0, "fist:wood", 0.97],
+          [1.5, "fist:wood", 0.63],
+          [2.5, "fist:wood", 0.97]
+        ],
+        [
+          [0, "fist:wood", 1],
+          [1, "fist:wood", 0.96]
+        ]
+      ]
+    },
+    {
+      "name": "Nós",
+      "pan": -0.27,
+      "gain": 0.68,
+      "bars": [
+        [],
+        [],
+        [
+          [0.75, "knuckle:stone", 0.63],
+          [2.25, "knuckle:stone", 0.63],
+          [3.25, "knuckle:stone", 0.63]
+        ],
+        [
+          [0.75, "knuckle:stone", 0.63],
+          [1.75, "knuckle:stone", 0.63],
+          [3.0, "knuckle:stone", 0.63],
+          [3.75, "knuckle:stone", 0.63]
+        ],
+        [
+          [0.75, "knuckle:stone", 0.63],
+          [2.25, "knuckle:stone", 0.63],
+          [3.25, "knuckle:stone", 0.63]
+        ],
+        [
+          [2, "fork_scrape:plate", 0.51, {"duration": 0.46}]
+        ],
+        [
+          [0.75, "knuckle:stone", 0.63],
+          [2.25, "knuckle:stone", 0.63],
+          [3.25, "knuckle:stone", 0.63]
+        ],
+        [],
+        [
+          [0.75, "knuckle:stone", 0.63],
+          [2.25, "knuckle:stone", 0.63],
+          [3.25, "knuckle:stone", 0.63]
+        ],
+        [
+          [0.75, "knuckle:stone", 0.63],
+          [1.75, "knuckle:stone", 0.63],
+          [3.0, "knuckle:stone", 0.63],
+          [3.75, "knuckle:stone", 0.63]
+        ],
+        [
+          [0.75, "knuckle:stone", 0.63],
+          [2.25, "knuckle:stone", 0.63],
+          [3.25, "knuckle:stone", 0.63]
+        ],
+        []
+      ]
+    },
+    {
+      "name": "Palmas",
+      "pan": 0.09,
+      "gain": 0.92,
+      "bars": [
+        [],
+        [
+          [1, "cup_clap"],
+          [3, "finger_clap"]
+        ],
+        [
+          [1.0, "clap", 0.97],
+          [3.0, "clap", 0.97]
+        ],
+        [
+          [1.0, "clap", 0.97],
+          [3.0, "clap", 0.97],
+          [3.75, "clap", 0.63]
+        ],
+        [
+          [1.0, "clap", 0.97],
+          [3.0, "clap", 0.97]
+        ],
+        [
+          [1.0, "clap", 0.97],
+          [3.0, "clap", 0.97],
+          [3.75, "clap", 0.63]
+        ],
+        [],
+        [
+          [1, "flam"],
+          [3, "cup_clap"]
+        ],
+        [
+          [1.0, "clap", 0.97],
+          [3.0, "clap", 0.97]
+        ],
+        [
+          [1.0, "clap", 0.97],
+          [3.0, "clap", 0.97],
+          [3.75, "clap", 0.63]
+        ],
+        [
+          [1.0, "clap", 0.97],
+          [3.0, "clap", 0.97]
+        ],
+        [
+          [0, "flat_clap"],
+          [1, "clap"]
+        ]
+      ]
+    },
+    {
+      "name": "Estalos",
+      "pan": -0.4,
+      "gain": 0.91,
+      "bars": [
+        [
+          [1, "snap", 0.95],
+          [3, "double_snap", 0.85]
+        ],
+        [
+          [0.5, "snap", 0.97],
+          [2.25, "snap", 0.63],
+          [2.5, "snap", 0.63],
+          [3.5, "snap", 0.63]
+        ],
+        [
+          [0.5, "snap", 0.97],
+          [1.75, "snap", 0.63],
+          [2.5, "snap", 0.63],
+          [3.5, "snap", 0.63]
+        ],
+        [
+          [0.5, "snap", 0.97],
+          [2.25, "snap", 0.63],
+          [2.5, "snap", 0.63],
+          [3.5, "snap", 0.63]
+        ],
+        [],
+        [
+          [0.5, "snap", 0.97],
+          [2.25, "snap", 0.63],
+          [2.5, "snap", 0.63],
+          [3.5, "snap", 0.63]
+        ],
+        [
+          [0.5, "snap", 0.97],
+          [1.75, "snap", 0.63],
+          [2.5, "snap", 0.63],
+          [3.5, "snap", 0.63]
+        ],
+        [
+          [0.5, "snap", 0.97],
+          [2.25, "snap", 0.63],
+          [2.5, "snap", 0.63],
+          [3.5, "snap", 0.63]
+        ],
+        [
+          [0.5, "snap", 0.97],
+          [1.75, "snap", 0.63],
+          [2.5, "snap", 0.63],
+          [3.5, "snap", 0.63]
+        ],
+        [
+          [0.5, "snap", 0.97],
+          [2.25, "snap", 0.63],
+          [2.5, "snap", 0.63],
+          [3.5, "snap", 0.63]
+        ],
+        [
+          [0.5, "snap", 0.97],
+          [1.75, "snap", 0.63],
+          [2.5, "snap", 0.63],
+          [3.5, "snap", 0.63]
+        ],
+        [
+          [0.5, "snap"],
+          [2.5, "snap_low"]
+        ]
+      ]
+    },
+    {
+      "name": "Copo",
+      "pan": 0.32,
+      "gain": 0.86,
+      "bars": [
+        [],
+        [],
+        [],
+        [],
+        [
+          [2.0, "cup_flip:wood", 0.63]
+        ],
+        [
+          [0.0, "cup_flip:wood", 0.63],
+          [2.0, "cup_flip:wood", 0.63]
+        ],
+        [],
+        [],
+        [
+          [2.0, "cup_flip:wood", 0.63]
+        ],
+        [
+          [0, "plastic_cup:wood"],
+          [0.75, "palm:plastic_cup"],
+          [1.5, "plastic_cup:stone"],
+          [2.5, "cup_flip:wood"]
+        ],
+        [
+          [2.0, "cup_flip:wood", 0.63]
+        ],
+        []
+      ]
+    },
+    {
+      "name": "Garfo",
+      "pan": 0.4,
+      "gain": 0.48,
+      "bars": [
+        [],
+        [],
+        [],
+        [],
+        [
+          [1.5, "fork:glass_cup", 0.63, {"pitch": 0, "damp": 0.29}],
+          [3.5, "fork:glass_cup", 0.63, {"pitch": 3, "damp": 0.29}]
+        ],
+        [
+          [0.75, "fork:glass_cup", 0.63, {"pitch": 7, "damp": 0.29}],
+          [2.5, "fork:glass_cup", 0.63, {"pitch": 5, "damp": 0.29}]
+        ],
+        [
+          [0, "spoon:mug", 0.6],
+          [1.5, "fork:glass_cup", 0.75, {"pitch": -5}],
+          [2.25, "fork:glass_cup", 0.61, {"pitch": -2}],
+          [3, "fork:glass_cup", 0.72]
+        ],
+        [
+          [0.75, "fork:glass_cup", 0.63, {"pitch": 3, "damp": 0.29}],
+          [2.5, "fork:glass_cup", 0.63, {"pitch": -5, "damp": 0.29}]
+        ],
+        [
+          [1.5, "fork:glass_cup", 0.63, {"pitch": 0, "damp": 0.29}],
+          [3.5, "fork:glass_cup", 0.63, {"pitch": 3, "damp": 0.29}]
+        ],
+        [
+          [0.75, "fork:glass_cup", 0.63, {"pitch": 7, "damp": 0.29}],
+          [2.5, "fork:glass_cup", 0.63, {"pitch": 5, "damp": 0.29}]
+        ],
+        [
+          [1.5, "fork:glass_cup", 0.63, {"pitch": 0, "damp": 0.29}],
+          [3.5, "fork:glass_cup", 0.63, {"pitch": -2, "damp": 0.29}]
+        ],
+        [
+          [1, "fork:glass_cup", 0.88, {"pitch": -5}]
+        ]
+      ]
+    },
+    {
+      "name": "Dedos",
+      "pan": -0.17,
+      "gain": 0.64,
+      "bars": [
+        [
+          [0.0, "finger_rub", 0.63],
+          [2.0, "finger_rub", 0.63]
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          [0.0, "finger_rub", 0.63],
+          [2.0, "finger_rub", 0.63]
+        ],
+        [],
+        [],
+        [],
+        [
+          [0.0, "finger_rub", 0.63],
+          [2.0, "finger_rub", 0.63]
+        ],
+        []
+      ]
+    }
+  ]
+}

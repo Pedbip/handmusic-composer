@@ -1,0 +1,16 @@
+{
+  "name": "pedbip-handmusic",
+  "owner": {
+    "name": "Pedbip"
+  },
+  "plugins": [
+    {
+      "name": "handmusic-composer",
+      "source": "./",
+      "description": "Compose original body percussion with real hand claps, snaps, chest hits, thigh pats and bare feet."
+    }
+  ],
+  "metadata": {
+    "description": "Install the HandMusic Composer skill for local synthesis and MIDI export."
+  }
+}

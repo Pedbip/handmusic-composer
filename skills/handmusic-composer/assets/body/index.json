@@ -1,0 +1,407 @@
+{
+  "families": {
+    "palma": "Palma",
+    "resposta": "Palma de resposta",
+    "forte": "Palma forte",
+    "estalo": "Estalo de dedos",
+    "peito": "Batida no peito",
+    "dedos": "Dedos no peito",
+    "coxa": "Tapa na coxa",
+    "passo": "Passo descalço",
+    "salto": "Salto descalço"
+  },
+  "takes": {
+    "estalo-01": {
+      "family": "estalo",
+      "author": "parkersenk",
+      "url": "https://freesound.org/people/parkersenk/sounds/452710/",
+      "license": "CC0-1.0",
+      "offset": 0.3246
+    },
+    "estalo-02": {
+      "family": "estalo",
+      "author": "parkersenk",
+      "url": "https://freesound.org/people/parkersenk/sounds/452710/",
+      "license": "CC0-1.0",
+      "offset": 1.10027
+    },
+    "estalo-03": {
+      "family": "estalo",
+      "author": "parkersenk",
+      "url": "https://freesound.org/people/parkersenk/sounds/452710/",
+      "license": "CC0-1.0",
+      "offset": 2.85019
+    },
+    "estalo-04": {
+      "family": "estalo",
+      "author": "parkersenk",
+      "url": "https://freesound.org/people/parkersenk/sounds/452710/",
+      "license": "CC0-1.0",
+      "offset": 3.85158
+    },
+    "estalo-05": {
+      "family": "estalo",
+      "author": "parkersenk",
+      "url": "https://freesound.org/people/parkersenk/sounds/452710/",
+      "license": "CC0-1.0",
+      "offset": 5.10873
+    },
+    "estalo-06": {
+      "family": "estalo",
+      "author": "parkersenk",
+      "url": "https://freesound.org/people/parkersenk/sounds/452710/",
+      "license": "CC0-1.0",
+      "offset": 6.17788
+    },
+    "estalo-07": {
+      "family": "estalo",
+      "author": "parkersenk",
+      "url": "https://freesound.org/people/parkersenk/sounds/452710/",
+      "license": "CC0-1.0",
+      "offset": 7.25135
+    },
+    "forte-01": {
+      "family": "forte",
+      "author": "steeltowngaming",
+      "url": "https://freesound.org/people/steeltowngaming/sounds/537735/",
+      "license": "CC0-1.0",
+      "offset": 0.09231
+    },
+    "palma-01": {
+      "family": "palma",
+      "author": "KVARA123",
+      "url": "https://freesound.org/people/KVARA123/sounds/786030/",
+      "license": "CC0-1.0",
+      "offset": 0.15465
+    },
+    "palma-02": {
+      "family": "palma",
+      "author": "KVARA123",
+      "url": "https://freesound.org/people/KVARA123/sounds/786030/",
+      "license": "CC0-1.0",
+      "offset": 0.42646
+    },
+    "palma-03": {
+      "family": "palma",
+      "author": "KVARA123",
+      "url": "https://freesound.org/people/KVARA123/sounds/786030/",
+      "license": "CC0-1.0",
+      "offset": 0.69773
+    },
+    "palma-04": {
+      "family": "palma",
+      "author": "KVARA123",
+      "url": "https://freesound.org/people/KVARA123/sounds/786030/",
+      "license": "CC0-1.0",
+      "offset": 0.94892
+    },
+    "palma-05": {
+      "family": "palma",
+      "author": "KVARA123",
+      "url": "https://freesound.org/people/KVARA123/sounds/786030/",
+      "license": "CC0-1.0",
+      "offset": 1.19842
+    },
+    "palma-06": {
+      "family": "palma",
+      "author": "KVARA123",
+      "url": "https://freesound.org/people/KVARA123/sounds/786030/",
+      "license": "CC0-1.0",
+      "offset": 1.4465
+    },
+    "palma-07": {
+      "family": "palma",
+      "author": "KVARA123",
+      "url": "https://freesound.org/people/KVARA123/sounds/786030/",
+      "license": "CC0-1.0",
+      "offset": 1.67938
+    },
+    "palma-08": {
+      "family": "palma",
+      "author": "KVARA123",
+      "url": "https://freesound.org/people/KVARA123/sounds/786030/",
+      "license": "CC0-1.0",
+      "offset": 1.919
+    },
+    "resposta-01": {
+      "family": "resposta",
+      "author": "OwlStorm",
+      "url": "https://freesound.org/people/OwlStorm/sounds/151219/",
+      "license": "CC0-1.0",
+      "offset": 0.51552
+    },
+    "resposta-02": {
+      "family": "resposta",
+      "author": "OwlStorm",
+      "url": "https://freesound.org/people/OwlStorm/sounds/151219/",
+      "license": "CC0-1.0",
+      "offset": 0.71942
+    },
+    "resposta-03": {
+      "family": "resposta",
+      "author": "OwlStorm",
+      "url": "https://freesound.org/people/OwlStorm/sounds/151219/",
+      "license": "CC0-1.0",
+      "offset": 1.15617
+    },
+    "resposta-04": {
+      "family": "resposta",
+      "author": "OwlStorm",
+      "url": "https://freesound.org/people/OwlStorm/sounds/151219/",
+      "license": "CC0-1.0",
+      "offset": 1.37583
+    },
+    "resposta-05": {
+      "family": "resposta",
+      "author": "OwlStorm",
+      "url": "https://freesound.org/people/OwlStorm/sounds/151219/",
+      "license": "CC0-1.0",
+      "offset": 1.60723
+    },
+    "resposta-06": {
+      "family": "resposta",
+      "author": "OwlStorm",
+      "url": "https://freesound.org/people/OwlStorm/sounds/151219/",
+      "license": "CC0-1.0",
+      "offset": 2.14475
+    },
+    "resposta-07": {
+      "family": "resposta",
+      "author": "OwlStorm",
+      "url": "https://freesound.org/people/OwlStorm/sounds/151219/",
+      "license": "CC0-1.0",
+      "offset": 2.46808
+    },
+    "peito-01": {
+      "family": "peito",
+      "author": "Halgrimm",
+      "url": "https://freesound.org/people/Halgrimm/sounds/218896/",
+      "license": "CC0-1.0",
+      "offset": 0.291042
+    },
+    "peito-02": {
+      "family": "peito",
+      "author": "Halgrimm",
+      "url": "https://freesound.org/people/Halgrimm/sounds/218896/",
+      "license": "CC0-1.0",
+      "offset": 1.321312
+    },
+    "peito-03": {
+      "family": "peito",
+      "author": "Halgrimm",
+      "url": "https://freesound.org/people/Halgrimm/sounds/218896/",
+      "license": "CC0-1.0",
+      "offset": 3.365
+    },
+    "peito-04": {
+      "family": "peito",
+      "author": "Halgrimm",
+      "url": "https://freesound.org/people/Halgrimm/sounds/218896/",
+      "license": "CC0-1.0",
+      "offset": 4.345833
+    },
+    "peito-05": {
+      "family": "peito",
+      "author": "Halgrimm",
+      "url": "https://freesound.org/people/Halgrimm/sounds/218896/",
+      "license": "CC0-1.0",
+      "offset": 4.936792
+    },
+    "peito-06": {
+      "family": "peito",
+      "author": "Halgrimm",
+      "url": "https://freesound.org/people/Halgrimm/sounds/218896/",
+      "license": "CC0-1.0",
+      "offset": 6.049312
+    },
+    "peito-07": {
+      "family": "peito",
+      "author": "Halgrimm",
+      "url": "https://freesound.org/people/Halgrimm/sounds/218896/",
+      "license": "CC0-1.0",
+      "offset": 7.133208
+    },
+    "dedos-01": {
+      "family": "dedos",
+      "author": "misjoc",
+      "url": "https://freesound.org/people/misjoc/sounds/399078/",
+      "license": "CC0-1.0",
+      "offset": 1.070417
+    },
+    "dedos-02": {
+      "family": "dedos",
+      "author": "misjoc",
+      "url": "https://freesound.org/people/misjoc/sounds/399078/",
+      "license": "CC0-1.0",
+      "offset": 1.661125
+    },
+    "dedos-03": {
+      "family": "dedos",
+      "author": "misjoc",
+      "url": "https://freesound.org/people/misjoc/sounds/399078/",
+      "license": "CC0-1.0",
+      "offset": 7.675958
+    },
+    "dedos-04": {
+      "family": "dedos",
+      "author": "misjoc",
+      "url": "https://freesound.org/people/misjoc/sounds/399078/",
+      "license": "CC0-1.0",
+      "offset": 8.093229
+    },
+    "dedos-05": {
+      "family": "dedos",
+      "author": "misjoc",
+      "url": "https://freesound.org/people/misjoc/sounds/399078/",
+      "license": "CC0-1.0",
+      "offset": 8.641646
+    },
+    "passo-01": {
+      "family": "passo",
+      "author": "SpliceSound",
+      "url": "https://freesound.org/people/SpliceSound/sounds/369639/",
+      "license": "CC0-1.0",
+      "offset": 0.743021
+    },
+    "passo-02": {
+      "family": "passo",
+      "author": "SpliceSound",
+      "url": "https://freesound.org/people/SpliceSound/sounds/369639/",
+      "license": "CC0-1.0",
+      "offset": 1.046146
+    },
+    "passo-03": {
+      "family": "passo",
+      "author": "SpliceSound",
+      "url": "https://freesound.org/people/SpliceSound/sounds/369639/",
+      "license": "CC0-1.0",
+      "offset": 1.341708
+    },
+    "passo-04": {
+      "family": "passo",
+      "author": "SpliceSound",
+      "url": "https://freesound.org/people/SpliceSound/sounds/369639/",
+      "license": "CC0-1.0",
+      "offset": 1.956188
+    },
+    "passo-05": {
+      "family": "passo",
+      "author": "SpliceSound",
+      "url": "https://freesound.org/people/SpliceSound/sounds/369639/",
+      "license": "CC0-1.0",
+      "offset": 2.231667
+    },
+    "passo-06": {
+      "family": "passo",
+      "author": "SpliceSound",
+      "url": "https://freesound.org/people/SpliceSound/sounds/369639/",
+      "license": "CC0-1.0",
+      "offset": 2.852938
+    },
+    "passo-07": {
+      "family": "passo",
+      "author": "SpliceSound",
+      "url": "https://freesound.org/people/SpliceSound/sounds/369639/",
+      "license": "CC0-1.0",
+      "offset": 3.174646
+    },
+    "passo-08": {
+      "family": "passo",
+      "author": "SpliceSound",
+      "url": "https://freesound.org/people/SpliceSound/sounds/369639/",
+      "license": "CC0-1.0",
+      "offset": 4.038771
+    },
+    "salto-01": {
+      "family": "salto",
+      "author": "SpliceSound",
+      "url": "https://freesound.org/people/SpliceSound/sounds/197400/",
+      "license": "CC0-1.0",
+      "offset": 0.410271
+    },
+    "salto-02": {
+      "family": "salto",
+      "author": "SpliceSound",
+      "url": "https://freesound.org/people/SpliceSound/sounds/197400/",
+      "license": "CC0-1.0",
+      "offset": 2.051125
+    },
+    "salto-03": {
+      "family": "salto",
+      "author": "SpliceSound",
+      "url": "https://freesound.org/people/SpliceSound/sounds/197400/",
+      "license": "CC0-1.0",
+      "offset": 3.616646
+    },
+    "salto-04": {
+      "family": "salto",
+      "author": "SpliceSound",
+      "url": "https://freesound.org/people/SpliceSound/sounds/197400/",
+      "license": "CC0-1.0",
+      "offset": 6.705125
+    },
+    "salto-05": {
+      "family": "salto",
+      "author": "SpliceSound",
+      "url": "https://freesound.org/people/SpliceSound/sounds/197400/",
+      "license": "CC0-1.0",
+      "offset": 10.227125
+    },
+    "coxa-01": {
+      "family": "coxa",
+      "author": "buzzatsea",
+      "url": "https://freesound.org/people/buzzatsea/sounds/413822/",
+      "license": "CC0-1.0",
+      "offset": 0.681604
+    },
+    "coxa-02": {
+      "family": "coxa",
+      "author": "buzzatsea",
+      "url": "https://freesound.org/people/buzzatsea/sounds/413822/",
+      "license": "CC0-1.0",
+      "offset": 1.674542
+    },
+    "coxa-03": {
+      "family": "coxa",
+      "author": "buzzatsea",
+      "url": "https://freesound.org/people/buzzatsea/sounds/413822/",
+      "license": "CC0-1.0",
+      "offset": 2.599583
+    },
+    "coxa-04": {
+      "family": "coxa",
+      "author": "buzzatsea",
+      "url": "https://freesound.org/people/buzzatsea/sounds/413822/",
+      "license": "CC0-1.0",
+      "offset": 4.058188
+    },
+    "coxa-05": {
+      "family": "coxa",
+      "author": "buzzatsea",
+      "url": "https://freesound.org/people/buzzatsea/sounds/413822/",
+      "license": "CC0-1.0",
+      "offset": 5.024833
+    },
+    "coxa-06": {
+      "family": "coxa",
+      "author": "buzzatsea",
+      "url": "https://freesound.org/people/buzzatsea/sounds/413822/",
+      "license": "CC0-1.0",
+      "offset": 6.842333
+    },
+    "coxa-07": {
+      "family": "coxa",
+      "author": "buzzatsea",
+      "url": "https://freesound.org/people/buzzatsea/sounds/413822/",
+      "license": "CC0-1.0",
+      "offset": 8.8215
+    },
+    "coxa-08": {
+      "family": "coxa",
+      "author": "buzzatsea",
+      "url": "https://freesound.org/people/buzzatsea/sounds/413822/",
+      "license": "CC0-1.0",
+      "offset": 13.914708
+    }
+  }
+}

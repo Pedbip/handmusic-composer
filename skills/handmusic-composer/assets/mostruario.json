@@ -1,0 +1,42 @@
+{
+  "title": "Mostruário",
+  "bpm": 60,
+  "room": 0.1,
+  "tracks": [
+    {
+      "name": "Solo",
+      "bars": [
+        [
+          [0, "snap", 0.86],
+          [1, "double_snap", 0.86],
+          [2, "clap", 0.86],
+          [3, "cup_clap", 0.86]
+        ],
+        [
+          [0, "finger_rub", 0.86],
+          [1, "palm_rub", 0.86],
+          [2, "fist:wood", 0.86],
+          [3, "fist:stone", 0.86]
+        ],
+        [
+          [0, "roll:wood", 0.86],
+          [1, "roll:stone", 0.86],
+          [2, "fork:wood", 0.86],
+          [3, "fork:stone", 0.86]
+        ],
+        [
+          [0, "fork:plastic_cup", 0.86],
+          [1, "fork:glass_cup", 0.86],
+          [2, "plastic_cup:wood", 0.86],
+          [3, "glass_cup:wood", 0.86]
+        ],
+        [
+          [0, "cup_flip:wood", 0.86],
+          [1, "fork_scrape:plate", 0.86],
+          [2, "spoon:mug", 0.86],
+          [3, "hand_whistle", 0.86]
+        ]
+      ]
+    }
+  ]
+}
